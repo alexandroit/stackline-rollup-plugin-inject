@@ -1,5 +1,10 @@
 # Stackline changelog
 
+## 1.0.3 - 2026-11-04
+
+- Refresh the tested Rollup toolchain and publish matching dependency metadata while preserving the upstream runtime payload.
+- Use patched Node.js, npm and pnpm, and refresh the workspace lockfile with current compatible security fixes.
+
 ## 1.0.0
 
 - Adopt maintenance from `@rollup/plugin-inject@5.0.5` with preserved source history and license.

@@ -11,7 +11,7 @@ const metadata=JSON.parse(readFileSync('.stackline/package.json','utf8'));
 const archive=path.resolve('artifact',readdirSync('artifact').find(x=>x.endsWith('.tgz')));
 const cwd=mkdtempSync(path.join(os.tmpdir(),'stackline-runtime-'));
 try {
- writeFileSync(path.join(cwd,'package.json'),JSON.stringify({name:'stackline-packed-contract',version:'1.0.0',private:true,dependencies:{[metadata.name]:'file:'+archive}}));
+ writeFileSync(path.join(cwd,'package.json'),JSON.stringify({name:'stackline-packed-contract',version:'1.0.0',private:true,dependencies:{[metadata.name]:'file:'+archive,...(cfg.slug==='rollup-plugin-inject'?{rollup:metadata.devDependencies.rollup}:{})}}));
  execFileSync('npm',['install','--ignore-scripts','--no-fund','--no-audit'],{cwd,stdio:'pipe'});
  const audit=JSON.parse(execFileSync('npm',['audit','--omit=dev','--audit-level=low','--json'],{cwd,encoding:'utf8'}));
  assert.equal(audit.metadata.vulnerabilities.total,0);
@@ -37,7 +37,23 @@ try {
  case 'trace-mapping': {const cjs=require(metadata.name);const map=new cjs.TraceMap({version:3,names:[],sources:['x'],mappings:'AAAA'});assert.equal(cjs.traceSegment(map,-1,0),null);assert.deepEqual(cjs.traceSegment(map,0,0),[0,0,0,0]);const esm=await load('dist/trace-mapping.mjs');assert.equal(esm.traceSegment(new esm.TraceMap({version:3,names:[],sources:['x'],mappings:'AAAA'}),-1,0),null);break;}
  case 'source-map-js': {const sm=require(metadata.name);assert.throws(()=>new sm.SourceMapConsumer({version:3,sections:[{offset:{line:Infinity,column:0},map:{version:3,names:[],sources:[],mappings:''}}]}),TypeError);const map=new sm.SourceMapGenerator();map.addMapping({generated:{line:1,column:0},original:{line:1,column:0},source:'input.js'});assert.equal(new sm.SourceMapConsumer(map.toJSON()).originalPositionFor({line:1,column:0}).source,'input.js');break;}
  case 'import-meta-resolve': {assert.equal(api.resolve('node:fs',import.meta.url),'node:fs');const {codes}=await load('lib/errors.js');assert.match(new codes.ERR_INVALID_ARG_TYPE('x',['object','Date'],1).message,/must be an instance of Date or Object/);const {defaultGetFormatWithoutErrors:f}=await load('lib/get-format.js');assert.equal(f(new URL('data:text/'+'a'.repeat(100000)),{parentURL:import.meta.url}),null);break;}
- case 'rollup-plugin-inject': {const inject=require(metadata.name);assert.equal(typeof inject,'function');assert.equal(inject({Promise:'es6-promise'}).name,'inject');const esm=await load('dist/es/index.js');assert.equal(typeof esm.default,'function');break;}
+ case 'rollup-plugin-inject': {
+  const inject=require(metadata.name);
+  const esm=await load('dist/es/index.js');
+  const {rollup}=require('rollup');
+  const entry=path.join(cwd,'consumer.js');
+  writeFileSync(entry,'export const task = Promise.resolve(1);\n');
+  for(const plugin of [inject,esm.default]) {
+   assert.equal(typeof plugin,'function');
+   const bundle=await rollup({input:entry,external:['es6-promise'],plugins:[plugin({Promise:['es6-promise','Promise']})]});
+   try {
+    const {output}=await bundle.generate({format:'es'});
+    assert.deepEqual(output[0].imports,['es6-promise']);
+    assert.deepEqual(output[0].importedBindings['es6-promise'],['Promise']);
+   } finally {await bundle.close();}
+  }
+  break;
+ }
  case 'tslib': {const tslib=require(metadata.name);assert.deepEqual(tslib.__assign({},{a:1}),{a:1});assert.deepEqual(tslib.__spreadArray([1],[2],true),[1,2]);const esm=await load('tslib.es6.mjs');assert.equal(typeof esm.__awaiter,'function');break;}
  case 'pg-copy-streams': {const pg=require(metadata.name);assert.equal(typeof pg.from('COPY t FROM STDIN').write,'function');assert.equal(typeof pg.to('COPY t TO STDOUT').read,'function');assert.equal(typeof require(path.join(dir,'copy-both.js')),'function');break;}
  case 'update-notifier': assert.equal(typeof api.default,'function');break;
