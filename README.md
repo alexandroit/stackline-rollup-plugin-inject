@@ -10,7 +10,7 @@
 
 **[Documentation](https://alexandro.net/docs/vanilla/rollup-plugin-inject/)** | **[npm](https://www.npmjs.com/package/@stackline/rollup-plugin-inject)** | **[Issues](https://github.com/alexandroit/stackline-rollup-plugin-inject/issues)** | **[Repository](https://github.com/alexandroit/stackline-rollup-plugin-inject)**
 
-**Current package version:** `1.0.3`
+**Current package version:** `1.0.4`
 
 ---
 
@@ -22,7 +22,7 @@
 
 | Item | Value |
 | :--- | :--- |
-| Package | `@stackline/rollup-plugin-inject@1.0.3` |
+| Package | `@stackline/rollup-plugin-inject@1.0.4` |
 | API target | `@rollup/plugin-inject@5.0.5` |
 | Supported Node.js | `>=14.0.0` |
 | License | `MIT` |
@@ -215,3 +215,7 @@ Original copyright, license notices and contributor acknowledgements remain part
 - [Maintainer LinkedIn](https://www.linkedin.com/in/aleinfo/)
 
 Use this repository's issue tracker for reproducible bugs and feature requests. Join r/Stackline for examples, usage questions and release discussions.
+
+## Upstream documentation
+
+The original upstream README is preserved in [README.upstream.md](README.upstream.md).
