@@ -10,7 +10,7 @@
 
 **[Documentation](https://alexandro.net/docs/vanilla/rollup-plugin-inject/)** | **[npm](https://www.npmjs.com/package/@stackline/rollup-plugin-inject)** | **[Issues](https://github.com/alexandroit/stackline-rollup-plugin-inject/issues)** | **[Repository](https://github.com/alexandroit/stackline-rollup-plugin-inject)**
 
-**Current package version:** `1.0.4`
+**Current package version:** `1.0.5`
 
 ---
 
@@ -22,7 +22,7 @@
 
 | Item | Value |
 | :--- | :--- |
-| Package | `@stackline/rollup-plugin-inject@1.0.4` |
+| Package | `@stackline/rollup-plugin-inject@1.0.5` |
 | API target | `@rollup/plugin-inject@5.0.5` |
 | Supported Node.js | `>=14.0.0` |
 | License | `MIT` |
@@ -218,4 +218,4 @@ Use this repository's issue tracker for reproducible bugs and feature requests. 
 
 ## Upstream documentation
 
-The original upstream README is preserved in [README.upstream.md](README.upstream.md).
+The original upstream README is preserved in [UPSTREAM_README.md](UPSTREAM_README.md).
