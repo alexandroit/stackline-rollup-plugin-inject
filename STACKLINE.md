@@ -5,8 +5,8 @@ Independent Stackline maintenance of `@rollup/plugin-inject@5.0.5`. Original aut
 ## Install and migrate
 
 ```sh
-npm install @stackline/rollup-plugin-inject@1.0.5
-npm install @rollup/plugin-inject@npm:@stackline/rollup-plugin-inject@1.0.5
+npm install @stackline/rollup-plugin-inject@1.0.6
+npm install @rollup/plugin-inject@npm:@stackline/rollup-plugin-inject@1.0.6
 ```
 
 The second form retains the historical dependency key and imports. The release version is independent from the upstream API version. Embedded upstream version strings stay unchanged unless a documented source rebuild requires otherwise.

@@ -61,7 +61,7 @@
     }
   },
   "dependencies": {
-    "@rollup/pluginutils": "^5.5.1",
+    "@rollup/pluginutils": "^5.6.1",
     "estree-walker": "^2.0.2",
     "magic-string": "^0.30.21"
   },

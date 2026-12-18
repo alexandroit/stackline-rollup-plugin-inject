@@ -12,7 +12,8 @@ const clientHttp = new Client('http:');
 t.is(clientWs.name, 'websocket-tracker');
 t.is(clientHttp.name, 'NULL');
 t.is(HTTPTracker, ES6_BROWSER_EMPTY);
-t.deepEqual(HTTPTrackerWithSubPath, { default: {} });
+// @rollup/plugin-commonjs >= 24 unwraps the empty ES namespace required from CommonJS.
+t.deepEqual(HTTPTrackerWithSubPath, {});
 
 // expose
 export default 'ok';

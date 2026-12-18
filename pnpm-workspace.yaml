@@ -3,5 +3,9 @@ packages:
 
 # Modern glob APIs used by NYC/test-exclude; keep legacy callable minimatch compatible.
 overrides:
-  "glob@>=9 <14.0.2": 14.0.3
-  "minimatch@>=7 <11.0.1": 11.0.4
+  "glob@>=9 <14.0.6": 14.0.9
+  "minimatch@>=7 <11.0.8": 11.0.13
+  # rimraf 3 only reaches glob.hasMagic/glob.sync here (del passes glob: false); glob 14 keeps both.
+  "rimraf@3>glob": 14.0.9
+  "cross-spawn@>=7 <7.1.1": 7.1.2
+  "css-what@<8.1.0": 8.1.0
