@@ -6,7 +6,6 @@
 - Development dependencies moved to fixed releases: `cross-spawn` 7.1.2 (CVE-2026-137197, CVE-2026-137198), `css-what` 8.1.0 (CVE-2026-141399, CVE-2026-141400, CVE-2026-141401), `glob` 14.0.9 (CVE-2026-137196, CVE-2026-144291), `minimatch` 11.0.13 (CVE-2026-140006, CVE-2026-140008), `terser` 5.51.4 (CVE-2026-140012).
 - The security review in `.stackline/SECURITY-TOOLCHAIN.md` documents the workspace changes; `pnpm audit` of the complete workspace reports no known vulnerabilities.
 - CI and release builds run on the Node.js 24.24.0 security release (Node.js 22 and 26 lanes moved to 22.24.0 and 26.15.1 where tested).
-- `npm audit` of the development install reports 0 vulnerabilities.
 
 ## 1.0.5 - 2026-11-04
 
